@@ -1,0 +1,77 @@
+:root{
+    --main-color: #3498db;
+    --primary-color: #e74c3c;
+    --secondary-color: #e0ebe5;
+    --font-color: rgb(200, 87, 87);
+}
+body{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+#container {
+    display: flex;
+    flex-wrap: wrap;  
+    width: 80vw;
+    justify-self: center;
+    min-height: 100vh;  
+    background: #ebe9e9;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+  
+  .item {
+    flex: 1 1 auto;
+    border: black solid 1px; 
+    padding: 10px;
+    box-sizing: border-box;
+  }
+  
+  /* Primeiro item ocupa largura total e altura fixa */
+  .item:nth-child(1) {
+    flex: 0 0 15vh;
+    height: 60px;
+    line-height: 60px;
+    background: #ccc;
+  }
+  .item:nth-child(2), .item:nth-child(3){
+    flex: auto;
+  }
+  
+.card{
+    width: 400px;
+    height: 700px;
+    background-color: var(--main-color);
+    border: 1px solid var(--font-color);
+    border-radius: 50px;
+    text-align: center;
+    line-height: 200px;
+    font-size: 4rem;
+    color: var(--font-color);
+}
+
+.pacman{
+  
+    width: 200px;
+    height: 200px;
+    background-color: #e2d245;
+    border-radius: 50%; /* transforma em bola */ 
+    animation: mover 0.5s infinite alternate; /* anima o pacman */
+}
+#Animation{
+    width: 200px;
+    height: 200px;
+    background-color: #eeede8;
+    border-radius: 50%; /* transforma em bola */
+    animation: boca 0.5s infinite alternate; /* anima a boca */
+    clip-path: polygon(50% 50%, 100% 0, 100% 100%); /* "boca" inicial */
+}
+
+@keyframes boca {
+    0%   { clip-path: polygon(50% 50%, 100% 0, 100% 100%);}
+    100% { clip-path: polygon(50% 50%, 100% 40%, 100% 60%); }
+}
+@keyframes mover {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(200px); }
+}
